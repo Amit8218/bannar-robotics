@@ -14,6 +14,34 @@ body {
   color: #111111 !important;
 }
 
+/* Ensure Zyrosite transition elements are always visible */
+.transition,
+.transition--slide,
+.transition--fade,
+[data-animation-role] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* Hero Video Overlay & High-Contrast Text on section#zL7EoS */
+section#zL7EoS {
+  position: relative !important;
+  background-color: #09090b !important;
+}
+
+section#zL7EoS .block-background,
+section#zL7EoS video {
+  opacity: 0.45 !important;
+  filter: grayscale(40%) !important;
+}
+
+section#zL7EoS h1,
+section#zL7EoS p {
+  color: #ffffff !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65) !important;
+}
+
 /* Uniform Monochrome Black & White Theme Overrides */
 .block-header,
 header.block-header {
