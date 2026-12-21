@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bannar-robotics
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+    healthCheckPath: /api/health

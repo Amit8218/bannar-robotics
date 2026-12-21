@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap');
+
+:root {
+  --font-primary: 'Montserrat', 'Inter', sans-serif !important;
+  --font-secondary: 'Inter', 'Montserrat', sans-serif !important;
+  --h1-font-family: 'Montserrat', 'Inter', sans-serif !important;
+  --h2-font-family: 'Montserrat', 'Inter', sans-serif !important;
+  --h3-font-family: 'Montserrat', 'Inter', sans-serif !important;
+  --body-font-family: 'Inter', sans-serif !important;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  color: #111111 !important;
+}
+
+/* Uniform Monochrome Black & White Theme Overrides */
+.block-header,
+header.block-header {
+  background-color: #09090b !important;
+  border-bottom: 1px solid #27272a !important;
+}
+
+section#zSiG-O {
+  background-color: #09090b !important;
+  color: #ffffff !important;
+}
+
+/* Uniform button styling (monochrome) */
+a.grid-button,
+button.grid-button,
+.grid-button--primary,
+[data-qa="grid-button"] {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid #111111 !important;
+  border-radius: 9999px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  transition: all 0.2s ease !important;
+}
+
+a.grid-button:hover,
+button.grid-button:hover {
+  background-color: #27272a !important;
+}
+
+/* Uniform professional font size for Training and Workshops & domain labels */
+#zUZ-wE p,
+#zUZ-wE a {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Products page: remove square box look, sleek rounded monochrome cards */
+#zNU0Ho .image__image {
+  border-radius: 16px !important;
+  border: 1px solid #e4e4e7 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Injected Editorial Sections (Services 6-grid, Programs before Core Team) */
+.br-section {
+  padding: 72px 24px;
+  font-family: 'Inter', sans-serif;
+}
+
+.br-section--dark {
+  background: #09090b;
+  color: #ffffff;
+}
+
+.br-section--light {
+  background: #ffffff;
+  color: #111111;
+  border-top: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.br-section--gray {
+  background: #f4f4f5;
+  color: #111111;
+  border-top: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.br-container {
+  max-width: 1224px;
+  margin: 0 auto;
+}
+
+.br-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #71717a;
+  margin-bottom: 8px;
+}
+
+.br-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 12px 0;
+}
+
+.br-subtitle {
+  font-size: 15px;
+  color: #52525b;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.br-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.br-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.br-card:hover {
+  transform: translateY(-3px);
+  border-color: #111111;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+.br-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.br-card-body {
+  padding: 20px;
+  flex: 1;
+}
+
+.br-card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111111;
+  margin: 0 0 8px 0;
+}
+
+.br-card-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #52525b;
+  margin: 0;
+}
+
+/* Structured Program Row */
+.br-program-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 28px;
+}
+
+@media (min-width: 900px) {
+  .br-program-card {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.br-program-img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.br-program-body {
+  padding: 28px 32px;
+}
+
+.br-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.br-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid #d4d4d8;
+  color: #27272a;
+}
+
+.br-badge--black {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.br-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.br-module {
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.br-module strong {
+  display: block;
+  font-size: 13px;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.br-module span {
+  font-size: 12px;
+  color: #52525b;
+  line-height: 1.45;
+}
+
+.br-btn {
+  display: inline-block;
+  margin-top: 18px;
+  background: #111111;
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.br-btn:hover {
+  background: #27272a;
+}
+
+/* Modal for Full-Stack Orders / Enroll / Feedback */
+.br-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.br-modal {
+  background: #ffffff;
+  color: #111111;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+  font-family: 'Inter', sans-serif;
+}
+
+.br-modal input,
+.br-modal textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 10px;
+  box-sizing: border-box;
+}
