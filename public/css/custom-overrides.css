@@ -27,13 +27,27 @@ body {
 /* Hero Video Overlay & High-Contrast Text on section#zL7EoS */
 section#zL7EoS {
   position: relative !important;
-  background-color: #09090b !important;
+  background-color: #18181b !important;
 }
 
 section#zL7EoS .block-background,
 section#zL7EoS video {
-  opacity: 0.45 !important;
-  filter: grayscale(40%) !important;
+  opacity: 0.85 !important;
+  filter: grayscale(15%) brightness(0.95) !important;
+}
+
+section#zL7EoS::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.48));
+  pointer-events: none;
+  z-index: 1;
+}
+
+section#zL7EoS .block-grid {
+  position: relative !important;
+  z-index: 2 !important;
 }
 
 section#zL7EoS h1,
