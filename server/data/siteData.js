@@ -305,10 +305,10 @@ export const siteData = {
       image: null
     },
     {
-      name: 'VAIBHAV SRIVASTVA',
+      name: 'VAIBHAV SHRIVASTAVA',
       role: 'BUSINESS COORDINATOR',
-      credentials: 'B.Tech Computer Science & Data Science / Business Analytics',
-      bio: 'Vaibhav Srivastava brings a powerful intersection of technology and market insight to the table. With a B.tech in Computer Science and a professional certification in Data Science & Business Analytics. He understands how to build solutions that not only work technically but also resonate with the end user. His ability to bridge product development with customer behavior makes him a strong asset for organizations aiming to create impactful, market-ready innovations.',
+      credentials: 'B.Tech (CSE) & Certification in Data Science & Business Analytics',
+      bio: 'Vaibhav Shrivastava brings a powerful intersection of technology and market insight to the table. With a B.tech in Computer Science and a professional certification in Data Science & Business Analytics. He understands how to build solutions that not only work technically but also resonate with the end user. His ability to bridge product development with customer behavior makes him a strong asset for organizations aiming to create impactful, market-ready innovations.',
       image: '/images/team-vaibhav.jpg'
     },
     {
