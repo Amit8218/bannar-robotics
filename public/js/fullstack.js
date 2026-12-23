@@ -1,4 +1,42 @@
 (function () {
+  // 0. Top scroll progress bar
+  const bar = document.createElement('div');
+  bar.id = 'br-scroll-progress';
+  document.body.appendChild(bar);
+  window.addEventListener('scroll', function () {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    bar.style.width = max > 0 ? ((window.scrollY / max) * 100).toFixed(2) + '%' : '0%';
+  }, { passive: true });
+
+  // 0b. Staggered Scroll-Reveal for cards and sections
+  const revealTargets = document.querySelectorAll('.br-card, .br-program-card, #zNU0Ho > .br-container > div > div');
+  if ('IntersectionObserver' in window && revealTargets.length) {
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('br-reveal');
+      el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealTargets.forEach((el) => io.observe(el));
+  }
+
+  // 0c. Add "Share Feedback" trigger inside Customer reviews section on Home if present
+  const reviewsSec = document.getElementById('zoqVUv');
+  if (reviewsSec) {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'text-align:center;margin-top:24px;position:relative;z-index:5;';
+    wrap.innerHTML = '<button type="button" id="br-feedback-btn" class="br-btn" style="margin-top:0;">Share Your Feedback</button>';
+    reviewsSec.appendChild(wrap);
+    document.getElementById('br-feedback-btn').onclick = openFeedbackModal;
+  }
+
   // 1. Intercept all forms (Contact Us, etc.) and submit to Express + SQLite API
   document.addEventListener('submit', async function (e) {
     const form = e.target;
@@ -39,7 +77,7 @@
     }
   });
 
-  // 2. Wire "Buy Now" buttons on Products page to full-stack /api/orders modal
+  // 2. Wire "Buy Now" & "Enroll" buttons to full-stack modals
   document.addEventListener('click', function (e) {
     const btn = e.target.closest('a, button');
     if (!btn) return;
@@ -53,6 +91,45 @@
       openEnrollModal(btn.dataset.enrollTrack);
     }
   });
+
+  function openFeedbackModal() {
+    const backdrop = document.createElement('div');
+    backdrop.className = 'br-modal-backdrop';
+    backdrop.innerHTML = `
+      <div class="br-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;font-size:18px;font-weight:700;">Share Customer Feedback</h3>
+          <button type="button" class="br-close" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+        </div>
+        <form data-br-custom="true">
+          <input name="name" required placeholder="Your Name*" />
+          <input name="role" placeholder="Role / Organization" />
+          <input name="rating" type="number" min="1" max="5" value="5" required placeholder="Rating (1-5)" />
+          <textarea name="text" rows="3" required placeholder="Your feedback*"></textarea>
+          <button type="submit" class="br-btn" style="width:100%;">Submit Feedback</button>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    backdrop.querySelector('.br-close').onclick = () => backdrop.remove();
+    backdrop.querySelector('form').onsubmit = async (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const res = await fetch('/api/testimonials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fd.get('name'),
+          role: fd.get('role'),
+          rating: fd.get('rating'),
+          text: fd.get('text')
+        })
+      });
+      const out = await res.json();
+      alert(res.ok ? 'Thank you! Your feedback has been recorded.' : (out.error || 'Failed'));
+      if (res.ok) backdrop.remove();
+    };
+  }
 
   function openOrderModal(productName, price) {
     const backdrop = document.createElement('div');
